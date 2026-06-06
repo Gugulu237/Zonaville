@@ -1,0 +1,12 @@
+export default defineEventHandler(async () => {
+  const supabase = useSupabase()
+  const { data, error } = await supabase
+    .from('properties')
+    .select('*')
+    .order('featured', { ascending: false })
+    .order('sort_order', { ascending: true })
+    .order('created_at', { ascending: false })
+
+  if (error) throw createError({ statusCode: 500, statusMessage: error.message })
+  return data || []
+})

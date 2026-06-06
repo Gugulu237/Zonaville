@@ -1,0 +1,365 @@
+{
+  "nav": {
+    "home": "WELCOME",
+    "about": "ABOUT",
+    "apartments": "APARTMENTS",
+    "blog": "BLOG",
+    "contact": "CONTACT US",
+    "portal": "PROPERTIES",
+    "concierge": "CONCIERGE"
+  },
+  "lang": {
+    "en": "English",
+    "fr": "Français"
+  },
+  "h1": "zonaville.com | appartement meuble yaoundé | appartement meuble Entre terre rouge Kameni!",
+  "hero": {
+    "title": "Modern Guest house for absolute comfort",
+    "subtitle": "Your home in Yaoundé"
+  },
+  "intro": "Welcome to Zonaville, your trusted guide to comfortable and welcoming guest housing in Damas, Yaounde.",
+  "sections": {
+    "apartments": "Our Furnished Apartments in Yaounde",
+    "affordable": "Affordable Furnished apartments ideal for long stay guests",
+    "minimalist": "Minimalist interior design with a touch of natural plants for more freshness",
+    "whatWeBring": "What We bring to you",
+    "easyReservation": "Easy Reservation",
+    "comfortableRest": "Comfortable rest",
+    "beautifulSceneries": "Beautiful sceneries",
+    "modernService": "Modern service",
+    "photoGallery": "Photo Gallery",
+    "guestsTellUs": "What our Guests Tell Us"
+  },
+  "testimonials_list": [
+    {
+      "text": "Clean apartment, comfortable bed, and hot water that actually worked every time. Exactly what I needed for my stay in Yaoundé.",
+      "rating": 4
+    },
+    {
+      "text": "WiFi was stable the whole week. Had back-to-back work calls and didn't experience any drops. Good value for the area.",
+      "rating": 5
+    },
+    {
+      "text": "What you see in the photos is what you get. Tidy, secure, and quiet. No issues during my stay.",
+      "rating": 4
+    },
+    {
+      "text": "The 24/7 security and key lock system gave me peace of mind throughout. A decent pick for solo travelers in Yaoundé.",
+      "rating": 4.5
+    },
+    {
+      "text": "Quiet spot in Nsimeyong, nicely away from street noise. Sat on the balcony a few evenings — relaxing after a long day.",
+      "rating": 4
+    },
+    {
+      "text": "Had a full kitchen which was very useful for my two-week stay. The essentials were all there and the place was well kept.",
+      "rating": 5
+    },
+    {
+      "text": "Team responded quickly when I had a question on arrival. Apartment was clean, check-out was smooth. Would book again.",
+      "rating": 4.5
+    },
+    {
+      "text": "Stayed here for a work trip. Parking was useful, the bed was fine, and the WiFi held up. Straightforward and no complaints.",
+      "rating": 4
+    }
+  ],
+  "features": {
+    "reservation": {
+      "title": "Easy Reservation",
+      "desc": "Book your stay at Zonaville in just a few clicks. Our streamlined reservation process allows you to choose your ideal furnished apartment in Yaounde quickly and conveniently. No complicated steps – just select dates, pick your apartment, and confirm."
+    },
+    "comfort": {
+      "title": "Comfortable rest",
+      "desc": "Experience premium comfort in our thoughtfully designed spaces. Each furnished apartment in Yaounde features quality bedding, modern amenities, and a peaceful atmosphere that ensures you wake up refreshed and ready for the day."
+    },
+    "scenery": {
+      "title": "Beautiful sceneries",
+      "desc": "Nestled in the heart of Damas, Yaounde, our guest houses offer stunning views and serene surroundings. Enjoy the lush greenery, natural plants, and the warm Cameroonian sunshine from your private balcony or terrace."
+    },
+    "service": {
+      "title": "Modern service",
+      "desc": "From high-speed Wi-Fi to 24/7 security, we provide all the modern services you need. Our apartments come equipped with hot water, satellite TV, fully furnished kitchens, and dedicated parking for a worry-free stay."
+    }
+  },
+  "apartments_list": {
+    "full_option": {
+      "name": "Full Option One Bedroom Apartment",
+      "location": "Nsimeyong, Yaoundé",
+      "price": "From 20,000 FCFA / night",
+      "description": "The Full Option One Bedroom Apartment at Zonaville is a well-furnished, self-contained apartment in Nsimeyong, Yaoundé — a solid choice for solo travelers, couples, and professionals looking for a clean and comfortable furnished apartment for short or long-term stays in the city.\n\nThe apartment includes a comfortable bedroom with quality bedding, a private balcony, a bright living area, and a fully equipped kitchen. High-speed fiber WiFi is included throughout, making it a practical option for remote workers and business travelers in Yaoundé.\n\n24/7 security personnel and surveillance cameras are on-site. The building sits within a quiet residential compound in Nsimeyong — close to the Yaoundé city center, shops, restaurants, and key transport routes.\n\nFlexible rental options are available for short stays, weekly, and extended monthly rentals. We accept Mobile Money (MTN & Orange), cash, and bank transfer. Book your furnished apartment in Yaoundé directly or through our Airbnb listing.",
+      "amenities": ["Fiber Wi-Fi", "Hot Water", "Full Kitchen", "Premium TV", "Secure Parking", "24/7 Security", "Large Balcony", "Air Conditioning"],
+      "guests": "Up to 2 guests",
+      "bedrooms": "1 Bedroom",
+      "access": "Smart lock entry. 24/7 security with surveillance cameras. Full building access. Self check-in available."
+    },
+    "furnished_2br": {
+      "name": "Furnished 2 Bedroom Apartment Yaoundé",
+      "location": "Nsimeyong, Yaoundé",
+      "price": "From 25,000 FCFA / night",
+      "description": "Our Furnished 2 Bedroom Apartment in Nsimeyong, Yaoundé is a practical and comfortable self-catering apartment — ideal for families, groups, or professionals needing reliable furnished accommodation for a short or long-term stay in Yaoundé.\n\nThe apartment sleeps up to 5 guests. The master bedroom has a Queen Size bed with its own en-suite bathroom. The second bedroom has a double bed with shared bathroom access, and the living room sofa converts into an extra sleeping spot when needed.\n\nThe apartment comes with high-speed WiFi, a Smart TV with prepaid channels, a fully equipped kitchen, and an iron. On-site laundry services and regular linen changes make extended stays more convenient. Free electricity is included during your stay.\n\n24/7 security personnel and surveillance cameras keep the building secure. Free indoor parking and a large outdoor yard are available for guests. Located in a quiet, accessible residential area of Nsimeyong — a good choice for families relocating, business travelers, and expats looking for a furnished apartment in Yaoundé.",
+      "amenities": ["Free Wifi 24/7", "Family friendly", "Queen Size Bed", "Security guard", "Security Camera", "Free Parking", "Kitchen", "Bathrooms", "Smart TV", "Steam Iron", "Coffee Machine", "Microwave", "Laundry Services"],
+      "guests": "Up to 5 guests",
+      "bedrooms": "2 Spacious Bedrooms",
+      "access": "Feel free to take advantage of the abundant yard space and free electricity. Be it parking your vehicles or playing ground for your kids."
+    },
+    "classic_1br": {
+      "name": "Classic One Bedroom Apartment",
+      "location": "Nsimeyong, Yaoundé",
+      "price": "From 15,000 FCFA / night",
+      "description": "The Classic One Bedroom Apartment at Zonaville is a clean, well-equipped furnished apartment in Nsimeyong, Yaoundé — a dependable choice for solo travelers, couples, or small groups visiting Yaoundé for business or leisure.\n\nThe apartment sleeps up to 3 guests. The bedroom has a king-size bed and the living room includes a sofa bed for the third guest. The space is tidy, bright, and practically laid out with everything needed for a comfortable stay.\n\nAmenities include high-speed WiFi, a Smart TV, a fully equipped kitchen, clean bathrooms, and a private balcony with views over the neighborhood. Free secure parking and 24/7 on-site security are included.\n\nSituated in the residential Nsimeyong area of Yaoundé, close to the city center, local markets, and public transport. A straightforward, comfortable furnished apartment for your stay in Yaoundé — available for short stays and long-term rentals.",
+      "amenities": ["Free Wifi 24/7", "Family friendly", "King size bed", "Security guard", "Security Camera", "Free Parking", "Kitchen", "Bathrooms", "Smart TV", "Steam Iron"],
+      "guests": "Up to 3 guests",
+      "bedrooms": "1 Classic Bedroom",
+      "access": "Enjoy private balcony access, great city views, and secure building entry."
+    },
+    "one_br": {
+      "name": "ONE Bedroom Apartment",
+      "location": "Nsimeyong, Yaoundé",
+      "price": "From 15,000 FCFA / night",
+      "description": "The ONE Bedroom Apartment at Zonaville is a cozy, self-contained apartment in the Nsimeyong neighborhood of Yaoundé — a comfortable option for solo travelers, couples, or remote workers looking for a furnished apartment with easy access to the city.\n\nThe apartment has a comfortable bedroom, a living area that opens onto a private balcony overlooking a green yard, and two bathrooms — handy for guests sharing the space. The kitchen is fully equipped for self-catering during your stay.\n\nHigh-speed Wi-Fi and a Smart TV with Netflix are included, along with an iron, air conditioning, and free secure parking. On-site laundry services are also available. 24/7 security personnel are on the property.\n\nClose to local shops and the Yaoundé city center, yet set in a peaceful part of Nsimeyong. A good fit for short city breaks, weekend trips, and longer stays. Book directly or through our Airbnb listing.",
+      "amenities": ["Free Wifi 24/7", "Family friendly", "King size bed", "Security guard", "Security Camera", "Free Parking", "Kitchen", "Bathrooms", "Smart TV", "Steam Iron", "Laundry Services"],
+      "guests": "Up to 3 guests",
+      "bedrooms": "1 Bedroom",
+      "access": "Enjoy private balcony, green yard access, and proximity to city center shops."
+    },
+    "classic_modern": {
+      "name": "Classic Modern Apartment",
+      "location": "Nsimeyong, Yaoundé",
+      "price": "From 20,000 FCFA / night",
+      "description": "The Classic Modern Apartment at Zonaville is a clean, one-bedroom furnished apartment in Nsimeyong, Yaoundé — set up for up to 3 guests and well-suited to professionals, solo travelers, or couples looking for a tidy, functional place to stay in Yaoundé.\n\nThe bedroom has a comfortable double bed for two. The living room comes with a sofa bed for a third guest when needed. The space is well-lit and organised, easy to settle into whether you're staying a few nights or a few weeks.\n\nAlready-activated high-speed internet, a Smart TV with prepaid channels, a fitted kitchen, and a clean bathroom are all included. Free electricity and on-site laundry services are available for longer stays. Towels and linen are provided and refreshed regularly.\n\n24/7 security and covered indoor parking are available in the building. Located in the calm Nsimeyong neighborhood of Yaoundé, within easy reach of the city center, restaurants, and public transport. A practical, comfortable furnished apartment for any visit to Yaoundé.",
+      "amenities": ["Free Wifi 24/7", "Family friendly", "King size bed", "Security guard", "Security Camera", "Free Parking", "Kitchen", "Bathrooms", "Smart TV", "Steam Iron"],
+      "guests": "Up to 3 guests",
+      "bedrooms": "1 Modern Bedroom",
+      "access": "Enjoy secure parking, high-speed Wi-Fi access, and laundry services directly on-site."
+    }
+  },
+  "booking": {
+    "title": "Book Your Stay",
+    "name": "Full Name",
+    "email": "Email Address",
+    "checkin": "Check-in Date",
+    "checkout": "Check-out Date",
+    "apartment": "Select Apartment",
+    "message": "Special Requests (optional)",
+    "submit": "Reserve Now",
+    "success": "Thank you! We'll reply within 1 hour."
+  },
+  "contact": {
+    "title": "Get in Touch",
+    "subtitle": "Reach out for reservations, questions, or visit our Airbnb profile.",
+    "address": "Rue 7.672 Nsimeyong, Yaoundé 3",
+    "call_us": "Call Us Now",
+    "available_247": "Available 24/7",
+    "phone": "+237 670 022 105",
+    "email": "booking{'@'}zonaville.com",
+    "email_direct": "Email",
+    "email_label": "Direct response",
+    "testimonials": "Testimonials",
+    "airbnb_desc": "See what our customers say on Airbnb",
+    "visit_airbnb": "View Airbnb Profile",
+    "whatsapp": "Chat on WhatsApp"
+  },
+  "about": {
+    "title": "About Zonaville",
+    "p1": "Zonaville is your trusted partner for comfortable and welcoming furnished apartments in Yaounde, Cameroon. We specialize in providing affordable, high-quality guest housing in prime locations including Damas, Nsimeyong, and Centre Ville.",
+    "p2": "Our mission is to redefine hospitality in Yaounde by combining minimalist interior design with the warmth of Cameroonian culture. Each of our appartements meublés à Yaoundé is carefully curated to provide a home-like atmosphere with modern comforts.",
+    "p3": "Whether you're visiting for business, tourism, or relocation, Zonaville offers the ideal accommodation. From location meuble yaounde options for budget-conscious travelers to premium apartments for those seeking luxury, we have something for everyone."
+  },
+  "footer": {
+    "tagline": "Your home in Yaoundé",
+    "rights": "© 2025 Zonaville. All rights reserved.",
+    "address": "Damas, Yaoundé, Cameroon",
+    "explore_map": "EXPLORE VISUAL MAP & SITE DIRECTORY"
+  },
+  "bot": {
+    "name": "Zona",
+    "greeting": "Hello! I'm Zona, your virtual concierge. How can I help you find the perfect apartment? 😊",
+    "proactive_home": "Need help finding the perfect apartment? 😊",
+    "proactive_apartments": "I can help you compare rooms.",
+    "proactive_contact": "Would you like me to check availability for you?",
+    "placeholder": "Type your message...",
+    "handoff": "I'd love to help you more! You can reach us directly on WhatsApp or email us at info{'@'}zonaville.com for immediate assistance.",
+    "send": "Send"
+  },
+  "sitemap": {
+    "title": "Site Architecture",
+    "subtitle": "A complete overview of the Zonaville guest house network and digital identity.",
+    "core": "Global Architecture",
+    "accommodations": "Local Residences",
+    "content": "Digital Concierge & Guides",
+    "neighborhoods": "Our Neighborhoods",
+    "address_precise": "Rue 7.672 Nsimeyong, Yaoundé 3, Cameroon",
+    "searches": "Popular Searches",
+    "keywords": {
+      "affordable": "Affordable furnished apartment Yaoundé",
+      "central": "Central Yaoundé Apartment",
+      "rent": "Apartments for rent in Yaoundé",
+      "cheap": "Cheap hotel Yaoundé alternative",
+      "two_br": "2 Bedroom apartment for rent",
+      "location": "Furnished rental Yaoundé",
+      "short_stay": "Short-stay furnished rentals",
+      "luxury": "Luxury furnished studio Yaoundé"
+    }
+  },
+  "interactive": {
+    "guest_experiences": "Guest Experiences",
+    "life_at_zonaville": "Life at Zonaville",
+    "location": {
+      "title": "Location",
+      "subtitle": "Your Suite in the City",
+      "cycling": "Cycling through nearby landmarks"
+    },
+    "amenities": {
+      "title": "Amenities",
+      "subtitle": "Thoughtful Amenities",
+      "live_feed": "Live status feed"
+    },
+    "events": {
+      "title": "Events",
+      "subtitle": "Host in Style",
+      "venue_availability": "Venue availability",
+      "available": "Available",
+      "booked": "Booked",
+      "book_now": "BOOK NOW",
+      "days": ["S", "M", "T", "W", "T", "F", "S"]
+    },
+    "landmarks": {
+      "mvog_mbi": "Mvog-Mbi (Local Hub)",
+      "kennedy_square": "Kennedy Square",
+      "national_museum": "National Museum",
+      "palais_congres": "Palais des Congrès",
+      "mont_febe": "Mont Fébé (Views)"
+    },
+    "amenity_list": {
+      "free_wifi": "Free Wifi 24/7",
+      "family_friendly": "Family friendly",
+      "king_size_bed": "King size bed",
+      "security_guard": "Security guard",
+      "security_camera": "Security Camera",
+      "free_parking": "Free Parking",
+      "kitchen": "Kitchen",
+      "bathrooms": "Bathrooms",
+      "smart_tv": "Smart TV",
+      "steam_iron": "Steam Iron",
+      "laundry_services": "Laundry Services"
+    }
+  },
+  "specs": {
+    "title": "ROOM SPECS",
+    "bedroom": "BEDROOM",
+    "toilet": "TOILET",
+    "bathroom": "BATHROOM",
+    "kitchen": "KITCHEN",
+    "living_room": "LIVING ROOM",
+    "guests": "GUESTS",
+    "people": "PEOPLE"
+  },
+  "blog": {
+    "index": {
+      "title": "Zonaville Blog",
+      "label": "Inside Zonaville",
+      "subtitle": "Your guide to hospitality, culture, and life in Yaoundé",
+      "readMore": "Read more",
+      "category": "Local Guide",
+      "readingTime": "min read",
+      "ctaTitle": "Experience Zonaville for yourself.",
+      "ctaButton": "Check Available Apartments"
+    },
+    "post": {
+      "author": "Zonaville Team",
+      "share": "Share the vibe",
+      "back": "Back to Blog",
+      "more": "More Stories",
+      "viewAll": "View All Posts"
+    },
+    "cta": {
+      "title": "Loved this?",
+      "button": "Book your apartment now"
+    }
+  },
+  "portal": {
+    "badge": "Real Estate · Yaoundé, Cameroon",
+    "title": "Find Your Property",
+    "subtitle": "Land plots & residential properties — buy with confidence",
+    "search_placeholder": "Search by location or keyword...",
+    "search_btn": "Search",
+    "properties_found": "properties found",
+    "no_results": "No properties match your search",
+    "no_results_sub": "Try adjusting your filters or clearing your search term",
+    "featured": "Featured",
+    "sqm": "sqm",
+    "beds": "bed",
+    "baths": "bath",
+    "view_property": "View Property",
+    "prev": "Previous",
+    "next": "Next",
+    "page_of": "Page {n} of {total}",
+    "status": {
+      "available": "Available",
+      "sold": "Sold",
+      "pending": "Under Offer"
+    },
+    "type": {
+      "land": "Land",
+      "residential": "Residential"
+    },
+    "filters": {
+      "title": "Filters",
+      "type": "Property Type",
+      "types": {
+        "all": "All Types",
+        "land": "Land / Plot",
+        "residential": "Residential"
+      },
+      "price": "Price Range",
+      "price_min": "Min (FCFA)",
+      "price_max": "Max (FCFA)",
+      "area": "Area (sqm)",
+      "area_min": "Min sqm",
+      "area_max": "Max sqm",
+      "bedrooms": "Bedrooms",
+      "bathrooms": "Bathrooms",
+      "any": "Any",
+      "apply": "Apply Filters",
+      "reset": "Reset All"
+    },
+    "map": {
+      "list": "List",
+      "view": "Map",
+      "placeholder": "Interactive map view",
+      "placeholder_sub": "Add your Google Maps API key to enable live property map"
+    },
+    "cta": {
+      "title": "Looking for something specific?",
+      "subtitle": "Our team knows every neighbourhood in Yaoundé. Let us help you find the right property.",
+      "btn": "Talk to an Agent"
+    },
+    "detail": {
+      "back_label": "Properties",
+      "asking_price": "Asking Price",
+      "overview": "Property Overview",
+      "description": "About this Property",
+      "features": "Features & Amenities",
+      "location": "Location",
+      "map_note": "Connect Google Maps API key to see live map",
+      "inquire": "Make an Inquiry",
+      "inquire_sub": "We'll get back to you within 24 hours",
+      "name": "Your full name",
+      "email": "Email address",
+      "phone": "Phone / WhatsApp",
+      "message": "Your message (optional)",
+      "send": "Send via WhatsApp",
+      "sent_title": "Inquiry sent!",
+      "sent_sub": "Our team will be in touch shortly",
+      "related": "Similar Properties",
+      "not_found": "Property not found",
+      "not_found_sub": "Return to listings",
+      "type": "Type",
+      "area_total": "Total Area",
+      "bedrooms": "Bedrooms",
+      "bathrooms": "Bathrooms",
+      "status": "Status"
+    }
+  }
+}
