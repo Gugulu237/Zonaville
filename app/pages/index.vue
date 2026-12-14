@@ -1,115 +1,67 @@
 <template>
-  <div>
-    <HeroSection />
-
-    <section class="py-20 sm:py-28 bg-cream-50">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center" v-reveal>
-        <div class="inline-block mb-6">
-          <div class="w-12 h-1 bg-turquoise-500 rounded-full mx-auto"></div>
+  <div class="bg-white">
+    <section class="bg-cream-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-9">
+        <div class="grid lg:grid-cols-[1.05fr_1fr] gap-8 lg:gap-14 items-center">
+          <div class="py-3 lg:py-10">
+            <p class="text-sm font-semibold text-turquoise-700 mb-5">{{ fr ? 'Immobilier & séjours au Cameroun' : 'Real estate & stays in Cameroon' }}</p>
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-charcoal-900 leading-tight">{{ fr ? 'Trouvez le bien qui vous correspond.' : 'Find the right place for your next chapter.' }}</h1>
+            <p class="mt-5 max-w-xl text-base sm:text-lg text-charcoal-600 leading-relaxed">{{ fr ? 'Réservez un séjour, trouvez une maison, un appartement ou un terrain partout au Cameroun.' : 'Discover furnished stays, homes, rentals and land across Cameroon, all in one place.' }}</p>
+          </div>
+          <div class="rounded-2xl overflow-hidden relative aspect-[16/10] bg-cream-200">
+            <img src="/IMG_0894-scaled.jpg" :alt="fr ? 'Appartement meublé Zonaville à Yaoundé' : 'Zonaville furnished apartment in Yaoundé'" fetchpriority="high" class="w-full h-full object-cover" />
+            <span class="absolute left-3 bottom-3 bg-white px-3 py-2 rounded-lg text-xs font-semibold">Zonaville Guest House · Yaoundé</span>
+          </div>
         </div>
-        <p class="text-charcoal-500 text-lg sm:text-xl leading-relaxed font-light">{{ t('intro') }}</p>
+        <div class="mt-7"><MarketplaceSearch /></div>
       </div>
     </section>
-
-    <section class="py-20 sm:py-28 bg-white">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <h2 class="font-serif text-3xl font-bold mb-6">{{ fr ? 'Explorez nos services' : 'Explore the marketplace' }}</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <NuxtLink v-for="cat in categories" :key="cat" :to="'/' + locale + '/marketplace/' + cat" class="border border-cream-200 rounded-xl p-5 hover:border-turquoise-500 bg-white">
+          <h3 class="font-semibold text-lg text-charcoal-900">{{ categoryText[cat][fr ? 1 : 0] }}</h3>
+          <p class="text-sm text-charcoal-500 mt-2">{{ categoryText[cat][fr ? 3 : 2] }}</p>
+        </NuxtLink>
+      </div>
+    </section>
+    <section v-for="cat in categories" :key="cat" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16">
+      <div class="flex items-center justify-between gap-4 mb-5">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold">{{ headings[cat] }}</h2>
+        <NuxtLink :to="'/' + locale + '/marketplace/' + cat" class="text-sm font-semibold text-turquoise-700 shrink-0">{{ fr ? 'Tout voir' : 'View all' }}</NuxtLink>
+      </div>
+      <div v-if="items(cat).length" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <MarketplaceCard v-for="item in items(cat)" :key="item.source+item.id" :item="item" />
+      </div>
+      <p v-else class="border border-cream-200 rounded-xl p-5 text-sm text-charcoal-500">{{ error ? (fr ? 'Le catalogue est temporairement indisponible.' : 'The catalogue is temporarily unavailable.') : (fr ? 'Aucune annonce disponible pour le moment.' : 'No listings available at the moment.') }}</p>
+    </section>
+    <section class="bg-cream-50 py-12">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-16" v-reveal>
-          <span class="text-turquoise-500 text-sm font-semibold tracking-widest uppercase mb-3 block">{{ t('sections.affordable') }}</span>
-          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-charcoal-800 font-bold">{{ t('sections.apartments') }}</h2>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 reveal-stagger items-start" v-reveal>
-          <ApartmentCard
-            v-for="(apt, key) in highlightedApartments"
-            :key="key"
-            :apartment="apt"
-            :apartment-key="key"
-          />
-        </div>
-
-        <div class="mt-16 text-center" v-reveal>
-          <NuxtLink
-            :to="`/${locale}/apartments`"
-            class="inline-flex items-center gap-3 text-turquoise-600 font-bold tracking-widest uppercase text-xs group hover:text-turquoise-500 transition-colors duration-300"
-          >
-            {{ t('nav.apartments') }}
-            <svg class="w-5 h-5 transform transition-transform duration-300 group-hover:translate-x-2" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-            </svg>
-          </NuxtLink>
+        <h2 class="font-serif text-3xl font-bold">{{ fr ? 'Explorez le Cameroun' : 'Explore Cameroon' }}</h2>
+        <p class="text-charcoal-500 mt-2">{{ fr ? 'Recherchez des biens dans votre ville.' : 'Search for properties in your preferred city.' }}</p>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mt-5">
+          <NuxtLink v-for="city in cities" :key="city" :to="{path:'/'+locale+'/marketplace/stays',query:{location:city}}" class="bg-white border border-cream-200 rounded-lg px-4 py-3 text-sm font-medium hover:border-turquoise-500">{{ city }}</NuxtLink>
         </div>
       </div>
     </section>
-
-    <InteractiveFeatures />
-    <FeatureSection />
-    <PhotoGallery />
-    <TestimonialSection />
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="rounded-2xl bg-turquoise-700 text-white p-7 sm:p-10 flex flex-col sm:flex-row gap-6 sm:items-center justify-between">
+        <div><h2 class="font-serif text-3xl font-bold">{{ fr ? 'Vous avez un bien à proposer ?' : 'Have a property to list?' }}</h2><p class="mt-2 text-white/90">{{ fr ? 'Préparez votre annonce et rejoignez la communauté Zonaville.' : 'Prepare your listing and join the Zonaville property community.' }}</p></div>
+        <NuxtLink :to="'/'+locale+'/marketplace/new'" class="bg-white text-turquoise-700 font-semibold rounded-lg px-6 py-3 shrink-0 text-center">{{ fr ? 'Publier un bien' : 'List your property' }}</NuxtLink>
+      </div>
+      <div class="flex flex-wrap gap-5 mt-8 text-sm text-turquoise-700">
+        <NuxtLink :to="'/'+locale+'/about'">Zonaville Guest House</NuxtLink><NuxtLink :to="'/'+locale+'/blog'">{{ fr ? 'Conseils et actualités' : 'Guides and resources' }}</NuxtLink><NuxtLink :to="'/'+locale+'/contact'">{{ fr ? 'Nous contacter' : 'Contact us' }}</NuxtLink>
+      </div>
+    </section>
   </div>
 </template>
-
 <script setup>
-import { computed } from 'vue'
-
-const { t, locale } = useI18n()
-
-useHead({
-  title: 'Zonaville | Furnished Apartments in Yaoundé, Cameroon',
-  meta: [
-    { name: 'description', content: 'Zonaville offers furnished apartments and guest houses in Yaoundé, Cameroon. Comfortable, affordable and modern accommodation in Nsimeyong.' },
-    { property: 'og:title', content: 'Zonaville | Furnished Apartments in Yaoundé, Cameroon' },
-    { property: 'og:description', content: 'Zonaville offers furnished apartments and guest houses in Yaoundé, Cameroon. Comfortable, affordable and modern accommodation in Nsimeyong.' },
-    { property: 'og:url', content: 'https://zonaville.com/en' },
-    { name: 'twitter:title', content: 'Zonaville | Furnished Apartments in Yaoundé, Cameroon' },
-    { name: 'twitter:description', content: 'Zonaville offers furnished apartments and guest houses in Yaoundé, Cameroon. Comfortable, affordable and modern accommodation in Nsimeyong.' }
-  ]
-})
-
-const ROOM_KEYS = ['full_option', 'furnished_2br', 'classic_1br', 'one_br', 'classic_modern']
-
-const apartmentImages = {
-  full_option: ['/IMG_0894-scaled.jpg', '/beautiful guest houses in Yaounde.avif', '/apartement meuble Yaounde.avif'],
-  furnished_2br: ['/IMG_0920-scaled.jpg', '/zonaville guest house.avif', '/luxury guesthouse in yaounde.avif'],
-  classic_1br: ['/zonaville luxury and comfort guesthouse yaounde.avif', '/zonaville guesthouse.avif', '/zonavilles best guesthouse yaounde.avif'],
-  one_br: ['/upgrade zonaville1.avif', '/upgrade zonaville2.avif', '/upgrade zonaville3.avif'],
-  classic_modern: ['/morden2.avif', '/mordern3.avif', '/morden4.avif']
-}
-
-function getAmenities(key) {
-  const lang = locale.value
-  const data = lang === 'fr'
-    ? {
-        full_option: ['Wi-Fi Fibre', 'Eau Chaude', 'Cuisine Complète', 'TV Premium', 'Parking Sécurisé', 'Sécurité', 'Grand Balcon'],
-        furnished_2br: ['Wi-Fi', 'Eau Chaude', 'Cuisine Familiale', 'TV', 'Parking Privé', 'Sécurité', 'Accès Jardin'],
-        classic_1br: ['Wi-Fi', 'Eau Chaude', 'Kitchenette', 'TV', 'Sécurité', 'Climatisation'],
-        one_br: ['Wi-Fi', 'Eau Chaude', 'Kitchenette', 'TV', 'Sécurité'],
-        classic_modern: ['Wi-Fi Fibre', 'Eau Chaude', 'Cuisine de Chef', 'Smart TV', 'Parking Sécurisé', 'Sécurité']
-      }
-    : {
-        full_option: ['Fiber Wi-Fi', 'Hot Water', 'Full Kitchen', 'Premium TV', 'Secure Parking', 'Security', 'Large Balcony'],
-        furnished_2br: ['Wi-Fi', 'Hot Water', 'Family Kitchen', 'TV', 'Private Parking', 'Security', 'Garden Access'],
-        classic_1br: ['Wi-Fi', 'Hot Water', 'Kitchenette', 'TV', 'Security', 'Air Conditioning'],
-        one_br: ['Wi-Fi', 'Hot Water', 'Kitchenette', 'TV', 'Security'],
-        classic_modern: ['Fiber Wi-Fi', 'Hot Water', 'Chef Kitchen', 'Smart TV', 'Secure Parking', 'Security']
-      }
-  return data[key] || []
-}
-
-const highlightedApartments = computed(() => {
-  const result = {}
-  ROOM_KEYS.slice(0, 3).forEach(k => {
-    result[k] = {
-      name: t(`apartments_list.${k}.name`),
-      location: t(`apartments_list.${k}.location`),
-      price: t(`apartments_list.${k}.price`),
-      description: t(`apartments_list.${k}.description`),
-      amenities: getAmenities(k),
-      guests: t(`apartments_list.${k}.guests`),
-      bedrooms: t(`apartments_list.${k}.bedrooms`),
-      image: apartmentImages[k][0],
-      images: apartmentImages[k]
-    }
-  })
-  return result
-})
+import { categories, categoryText, cities } from '~/utils/marketplace'
+const {locale} = useI18n()
+const fr = computed(()=>locale.value==='fr')
+const { data, error } = await useAsyncData('marketplace-home',()=> $fetch('/api/marketplace'),{default:()=>[]})
+const headings = computed(()=>fr.value ? {stays:'Hébergements à découvrir',buy:'Biens à vendre',rent:'Locations longue durée',land:'Terrains à vendre'} : {stays:'Discover places to stay',buy:'Properties for sale',rent:'Long-term rentals',land:'Land for sale'})
+function items(cat) { return (data.value || []).filter(x=>x.category===cat).slice(0,4) }
+useSeoMeta({title:()=>fr.value?'Zonaville | Immobilier et hébergements au Cameroun':'Zonaville | Book, rent and buy properties in Cameroon',description:()=>fr.value?'Découvrez des appartements meublés, maisons, locations et terrains à vendre au Cameroun.':'Find furnished apartments, houses for sale, long-term rentals and land across Cameroon.'})
+useHead(()=>({link:[{rel:'canonical',href:'https://zonaville.com/'+locale.value}]}))
 </script>

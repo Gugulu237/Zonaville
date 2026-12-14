@@ -24,6 +24,7 @@ const PORTAL_PROPERTY_IDS = [
 ]
 
 const STATIC_PATHS = [
+  ...['stays','buy','rent','land'].map(category => ({ path: '/marketplace/' + category, priority: '0.9', changefreq: 'weekly' })),
   { path: '', priority: '1.0', changefreq: 'weekly' },
   { path: '/apartments', priority: '0.9', changefreq: 'weekly' },
   { path: '/portal', priority: '0.9', changefreq: 'weekly' },

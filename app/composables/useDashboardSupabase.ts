@@ -1,9 +1,4 @@
-import { createClient } from '@supabase/supabase-js'
-
-export function useDashboardSupabase() {
-  const config = useRuntimeConfig()
-  return createClient(
-    config.public.supabaseUrl as string,
-    config.public.supabaseAnonKey as string,
-  )
+export function useDashboardSupabase(){
+  // Share the authenticated browser client; the database enforces administrator policies.
+  return useMarketplaceClient().getClient()
 }

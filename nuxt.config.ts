@@ -5,6 +5,7 @@ export default defineNuxtConfig({
   runtimeConfig: {
     deepseekKey: '',         // overridden by NUXT_DEEPSEEK_KEY
     public: {
+      marketplaceEnabled: 'false', // enable only on validated staging database
       googleMapsKey: '',     // overridden by NUXT_PUBLIC_GOOGLE_MAPS_KEY
       supabaseUrl: '',       // overridden by NUXT_PUBLIC_SUPABASE_URL
       supabaseAnonKey: ''    // overridden by NUXT_PUBLIC_SUPABASE_ANON_KEY

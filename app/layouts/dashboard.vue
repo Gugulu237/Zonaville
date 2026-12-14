@@ -83,7 +83,7 @@
       </div>
 
       <main class="flex-1">
-        <slot />
+        <ClientOnly><slot /></ClientOnly>
       </main>
     </div>
   </div>
@@ -105,10 +105,9 @@ function isActive(path: string) {
   return route.path.includes(path)
 }
 
-function logout() {
-  if (typeof localStorage !== 'undefined') {
-    localStorage.removeItem('zv_dash_auth')
-  }
+async function logout() {
+  const {enabled,getClient}=useMarketplaceClient()
+  if(enabled) await getClient().auth.signOut()
   navigateTo(`/${locale()}/dashboard/login`)
 }
 </script>
