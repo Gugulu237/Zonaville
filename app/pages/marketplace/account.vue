@@ -20,6 +20,7 @@
       <div class="flex items-center justify-between my-6 gap-3"><h2 class="text-2xl font-semibold">{{fr?'Mes annonces':'My listings'}}</h2><NuxtLink :to="'/'+locale+'/marketplace/new'" class="bg-turquoise-600 text-white rounded-lg px-4 py-3 text-sm">{{fr?'Nouvelle annonce':'New listing'}}</NuxtLink></div>
       <p v-if="!listings.length" class="text-charcoal-500">{{fr?'Aucune annonce.':'No listings yet.'}}</p>
       <div v-for="item in listings" :key="item.id" class="bg-white border border-cream-200 rounded-lg p-4 mb-3 flex flex-wrap gap-3 justify-between"><div><p class="font-semibold">{{item.title}}</p><p class="text-sm text-charcoal-500">{{item.city}} · {{statusLabel(item.status)}}</p></div><NuxtLink v-if="item.status==='published'" :to="'/'+locale+'/marketplace/listing/'+item.id" class="text-turquoise-700 text-sm">{{fr?'Voir':'View'}}</NuxtLink></div>
+      <MarketplaceBookingWorkspace :key="user.id" :user-id="user.id" :listings="listings"/>
       <div v-if="isAdmin" class="mt-8">
         <h2 class="font-semibold text-2xl mb-4">{{fr?'Modération':'Moderation'}}</h2>
         <NuxtLink :to="'/'+locale+'/dashboard/apartments'" class="text-turquoise-700 text-sm">{{fr?'Gérer les hébergements existants':'Manage existing accommodation'}}</NuxtLink>
@@ -44,7 +45,7 @@ async function load(){
     const c=getClient(), {data:{user:u}}=await c.auth.getUser()
     user.value=u;listings.value=[];pending.value=[]
     if(u){
-      const own=await c.from('marketplace_listings').select('id,title,status,city').eq('owner_id',u.id).order('updated_at',{ascending:false}).limit(100)
+      const own=await c.from('marketplace_listings').select('id,title,status,city,category').eq('owner_id',u.id).order('updated_at',{ascending:false}).limit(100)
       if(own.error)throw own.error
       listings.value=own.data||[]
       if(isAdmin.value){const review=await c.from('marketplace_listings').select('id,title,description,category,city,neighborhood,price').eq('status','pending_review').order('created_at').limit(100);if(review.error)throw review.error;pending.value=review.data||[]}

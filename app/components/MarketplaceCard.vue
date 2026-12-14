@@ -1,6 +1,6 @@
 <template>
   <article class="rounded-xl overflow-hidden border border-cream-200 bg-white relative flex flex-col">
-    <NuxtLink :to="listingPath(item, locale)" class="block">
+    <NuxtLink :to="destination" class="block">
       <div class="aspect-[4/3] bg-cream-100 overflow-hidden">
         <img v-if="item.image" :src="item.image" :alt="title" loading="lazy" decoding="async" class="w-full h-full object-cover" />
         <div v-else class="w-full h-full grid place-items-center text-charcoal-400 text-sm">{{ fr ? 'Photo non disponible' : 'No photo available' }}</div>
@@ -26,5 +26,12 @@ const { locale } = useI18n()
 const fr = computed(() => locale.value === 'fr')
 const title = computed(() => fr.value ? props.item.title_fr || props.item.title : props.item.title || props.item.title_fr)
 const { toggle, isSaved } = useMarketplaceSaved()
+const route=useRoute()
+const destination=computed(()=>{
+  const path=listingPath(props.item,locale.value)
+  if(props.item.category!=='stays')return path
+  const query=Object.fromEntries(['checkin','checkout','guests'].filter(k=>typeof route.query[k]==='string'&&route.query[k]).map(k=>[k,route.query[k]]))
+  return {path,query}
+})
 const details = computed(() => [props.item.area ? props.item.area + ' m²' : '', props.item.bedrooms != null ? props.item.bedrooms + (fr.value ? ' ch.' : ' beds') : '', props.item.max_guests ? props.item.max_guests + (fr.value ? ' voyageurs' : ' guests') : '', props.item.source === 'guesthouse' ? 'Zonaville Guest House' : ''].filter(Boolean).join(' · '))
 </script>

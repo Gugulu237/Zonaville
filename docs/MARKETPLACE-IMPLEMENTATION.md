@@ -37,3 +37,6 @@ Create/identify an isolated staging DB and take a verified backup of live data a
 - Verify 5 accommodation rows, 3 property rows and 5 blog posts remain intact in staging snapshot; do not assume these counts stay constant in live.
 - Test noindex, canonical, sitemap, SSR, actual email confirmations, accessible labels, focus and keyboard, mobile dates.
 - Current connector cannot run npm or access local browser; no build/e2e or SQL migration test has been performed. No deployment or production merge until these pass.
+
+## Booking development increment
+See [BOOKING-PHASE.md](BOOKING-PHASE.md) for the updated guesthouse detail, date propagation, staged unit and request workflows, SQL and acceptance tests. Production flags remain disabled and no legacy records have been changed.

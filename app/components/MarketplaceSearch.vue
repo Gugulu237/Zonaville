@@ -14,9 +14,9 @@
         <datalist id="market-cities"><option v-for="city in cities" :key="city" :value="city" /></datalist>
       </label>
       <template v-if="category === 'stays'">
-        <label class="lg:flex-1 min-w-0 text-xs font-semibold text-charcoal-600">{{ fr ? 'Arrivée' : 'Check-in' }}<input v-model="form.checkin" type="date" class="market-input" /></label>
-        <label class="lg:flex-1 min-w-0 text-xs font-semibold text-charcoal-600">{{ fr ? 'Départ' : 'Check-out' }}<input v-model="form.checkout" :min="form.checkin || undefined" type="date" class="market-input" /></label>
-        <label class="lg:w-24 text-xs font-semibold text-charcoal-600">{{ fr ? 'Voyageurs' : 'Guests' }}<input v-model="form.guests" type="number" min="1" max="100" class="market-input" /></label>
+        <label class="lg:flex-1 min-w-0 text-xs font-semibold text-charcoal-600">{{ fr ? 'Arrivée' : 'Check-in' }}<input v-model="form.checkin" :min="today" type="date" class="market-input" /></label>
+        <label class="lg:flex-1 min-w-0 text-xs font-semibold text-charcoal-600">{{ fr ? 'Départ' : 'Check-out' }}<input v-model="form.checkout" :min="nextDate(form.checkin)||nextDate(today)" type="date" class="market-input" /></label>
+        <label class="lg:w-24 text-xs font-semibold text-charcoal-600">{{ fr ? 'Voyageurs' : 'Guests' }}<input v-model="form.guests" type="number" min="1" max="200" step="1" class="market-input" /></label>
       </template>
       <template v-else>
         <label class="lg:flex-1 min-w-0 text-xs font-semibold text-charcoal-600">{{ fr ? 'Type de bien' : 'Property type' }}
@@ -33,6 +33,7 @@
 </template>
 <script setup>
 import { categories, cities, categoryText, types } from '~/utils/marketplace'
+import {cameroonToday,nextDate,validStay} from '~/utils/stayDates.mjs'
 const props = defineProps({ initialCategory: { type: String, default: 'stays' } })
 const { locale } = useI18n()
 const fr = computed(() => locale.value === 'fr')
@@ -40,6 +41,7 @@ const route = useRoute()
 const category = ref(props.initialCategory)
 const form = reactive({ location:'', type:'', minPrice:'', maxPrice:'', minArea:'', checkin:'', checkout:'', guests:'' })
 const error = ref('')
+const today=cameroonToday()
 function load() {
   category.value = props.initialCategory
   for (const key of Object.keys(form)) form[key] = typeof route.query[key] === 'string' ? route.query[key] : ''
@@ -52,8 +54,8 @@ function select(cat) {
 }
 async function search() {
   error.value = ''
-  if (category.value === 'stays' && ((!!form.checkin !== !!form.checkout) || (form.checkin && form.checkout <= form.checkin))) {
-    error.value = fr.value ? 'Choisissez une date de départ après l’arrivée.' : 'Choose both dates, with check-out after check-in.'
+  if (category.value === 'stays' && ((!!form.checkin !== !!form.checkout) || (form.checkin && !validStay(form.checkin,form.checkout,form.guests||1,{today})))) {
+    error.value = fr.value ? 'Choisissez une date de départ après l’arrivée.' : 'Choose valid future dates, with check-out after check-in (maximum 365 nights).'
     return
   }
   if (category.value !== 'stays' && form.minPrice !== '' && form.maxPrice !== '' && Number(form.minPrice) > Number(form.maxPrice)) {
