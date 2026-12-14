@@ -11,7 +11,7 @@
         <NuxtLink :to="'/'+locale+'/marketplace/'+category" class="text-sm text-turquoise-700">{{ fr?'Réinitialiser':'Clear filters' }}</NuxtLink>
       </div>
       <p v-if="error" role="alert" class="border border-red-200 rounded-lg p-5 text-red-700">{{ fr?'Impossible de charger les annonces.':'Unable to load listings.' }} <button @click="refresh()" class="underline">{{ fr?'Réessayer':'Retry' }}</button></p>
-      <p v-else-if="status==='pending'" class="text-sm">{{ fr?'Chargement…':'Loading…' }}</p>
+      <p v-else-if="status==='pending'||status==='idle'" class="text-sm">{{ fr?'Chargement…':'Loading…' }}</p>
       <div v-else-if="!filtered.length" class="border border-cream-200 rounded-xl p-10 text-center"><h2 class="font-semibold text-xl">{{ fr?'Aucun résultat':'No matching properties' }}</h2><p class="text-charcoal-500 mt-2">{{ fr?'Essayez un autre quartier ou élargissez votre recherche.':'Try another neighbourhood or broaden your search.' }}</p></div>
       <div v-else class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
         <MarketplaceCard v-for="item in filtered.slice(0,visible)" :key="item.source+item.id" :item="item" />
@@ -27,7 +27,7 @@ const {locale}=useI18n()
 const fr=computed(()=>locale.value==='fr')
 const category=computed(()=>String(route.params.category))
 if(!categories.includes(category.value)) throw createError({statusCode:404,statusMessage:'Not found'})
-const {data,error,status,refresh}=await useAsyncData(()=> 'marketplace-'+category.value,()=> $fetch('/api/marketplace',{query:{category:category.value}}),{default:()=>[]})
+const {data,error,status,refresh}=await useAsyncData(()=> 'marketplace-'+category.value,(_app,{signal})=> $fetch('/api/marketplace',{query:{category:category.value},signal,timeout:7500,retry:0}),{default:()=>[],lazy:true,server:!import.meta.dev,timeout:8000})
 const filtered=computed(()=> (data.value||[]).filter(x=>x.category===category.value && matchListing(x,route.query)))
 const visible=ref(24)
 watch(()=>route.fullPath,()=>{visible.value=24})

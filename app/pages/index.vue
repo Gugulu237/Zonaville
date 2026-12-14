@@ -33,7 +33,9 @@
       <div v-if="items(cat).length" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
         <MarketplaceCard v-for="item in items(cat)" :key="item.source+item.id" :item="item" />
       </div>
-      <p v-else class="border border-cream-200 rounded-xl p-5 text-sm text-charcoal-500">{{ error ? (fr ? 'Le catalogue est temporairement indisponible.' : 'The catalogue is temporarily unavailable.') : (fr ? 'Aucune annonce disponible pour le moment.' : 'No listings available at the moment.') }}</p>
+      <p v-else-if="status==='pending'||status==='idle'" class="border border-cream-200 rounded-xl p-5 text-sm text-charcoal-500" role="status">{{fr?'Chargement des annonces…':'Loading listings…'}}</p>
+      <div v-else-if="error" class="border border-cream-200 rounded-xl p-5 text-sm text-charcoal-600" role="alert">{{fr?'Le catalogue est temporairement indisponible.':'The catalogue is temporarily unavailable.'}} <button type="button" @click="refresh()" class="underline font-semibold text-turquoise-700">{{fr?'Réessayer':'Retry'}}</button></div>
+      <p v-else class="border border-cream-200 rounded-xl p-5 text-sm text-charcoal-500">{{fr?'Aucune annonce disponible pour le moment.':'No listings available at the moment.'}}</p>
     </section>
     <section class="bg-cream-50 py-12">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -59,7 +61,8 @@
 import { categories, categoryText, cities } from '~/utils/marketplace'
 const {locale} = useI18n()
 const fr = computed(()=>locale.value==='fr')
-const { data, error } = await useAsyncData('marketplace-home',()=> $fetch('/api/marketplace'),{default:()=>[]})
+// Development preview loads the shell first; production retains server-rendered catalogue data.
+const { data, error, status, refresh } = await useAsyncData('marketplace-home',(_app,{signal})=> $fetch('/api/marketplace',{signal,timeout:7500,retry:0}),{default:()=>[],lazy:true,server:!import.meta.dev,timeout:8000})
 const headings = computed(()=>fr.value ? {stays:'Hébergements à découvrir',buy:'Biens à vendre',rent:'Locations longue durée',land:'Terrains à vendre'} : {stays:'Discover places to stay',buy:'Properties for sale',rent:'Long-term rentals',land:'Land for sale'})
 function items(cat) { return (data.value || []).filter(x=>x.category===cat).slice(0,4) }
 useSeoMeta({title:()=>fr.value?'Zonaville | Immobilier et hébergements au Cameroun':'Zonaville | Book, rent and buy properties in Cameroon',description:()=>fr.value?'Découvrez des appartements meublés, maisons, locations et terrains à vendre au Cameroun.':'Find furnished apartments, houses for sale, long-term rentals and land across Cameroon.'})
