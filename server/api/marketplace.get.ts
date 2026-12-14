@@ -20,11 +20,12 @@ export default defineEventHandler(async (event) => {
     rows.push(...(data || []).map(p=>({source:'legacy',category:p.type==='land'?'land':'buy',property_type:p.type,id:p.id,title:p.title,title_fr:p.title_fr,price:p.price,area:p.area,bedrooms:p.type==='land'?null:p.bedrooms,bathrooms:p.type==='land'?null:p.bathrooms,location:p.location,image:p.image,updated_at:p.updated_at})))
   }
   if (String(config.public.marketplaceEnabled) === 'true') {
-    let request = client.from('marketplace_listings').select('id,category,property_type,title,title_fr,city,neighborhood,region,price,area,bedrooms,max_guests,image,updated_at').eq('status','published').order('updated_at',{ascending:false}).limit(200)
+    const media = String(config.public.marketplaceRealEstateEnabled) === 'true'
+    let request = client.from('marketplace_listings').select('id,category,property_type,title,title_fr,city,neighborhood,region,price,area,bedrooms,max_guests,image,updated_at' + (media ? ',photo_paths,bathrooms,negotiable' : '')).eq('status','published').order('updated_at',{ascending:false}).limit(200)
     if (category) request = request.eq('category',category)
     const { data,error } = await request
     if (error) throw createError({statusCode:503,statusMessage:'Marketplace catalogue unavailable'})
-    rows.push(...(data || []).map(p=>({...p,source:'marketplace'})))
+    rows.push(...(data || []).map((p:any)=>{const {photo_paths,...publicFields}=p;return {...publicFields,source:'marketplace',image:photo_paths?.length?'/api/marketplace/photo/'+p.id+'/0':p.image}}))
   }
   return rows
 })

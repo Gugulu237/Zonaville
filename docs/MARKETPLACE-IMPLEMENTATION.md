@@ -40,3 +40,6 @@ Create/identify an isolated staging DB and take a verified backup of live data a
 
 ## Booking development increment
 See [BOOKING-PHASE.md](BOOKING-PHASE.md) for the updated guesthouse detail, date propagation, staged unit and request workflows, SQL and acceptance tests. Production flags remain disabled and no legacy records have been changed.
+
+## Real estate increment
+See [REAL-ESTATE-PHASE.md](REAL-ESTATE-PHASE.md) for category-specific fields, draft/photo workflow, private Storage, enquiries, appointments and messaging. Staging feature flag defaults false.
