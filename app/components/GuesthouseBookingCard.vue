@@ -1,5 +1,10 @@
 <template>
   <div class="border border-cream-200 bg-white rounded-2xl p-5 sm:p-6 shadow-sm">
+    <template v-if="linkedListing">
+      <h2 class="text-xl font-semibold">{{fr?'Réserver ce logement':'Book this stay'}}</h2>
+      <MarketplaceStayBooking :key="linkedListing" :listing-id="linkedListing"/>
+    </template>
+    <template v-else>
     <div class="flex flex-wrap items-baseline gap-2">
       <span class="text-3xl font-bold text-charcoal-900">{{money(apartment.price_per_night,locale)}}</span>
       <span class="text-sm text-charcoal-500">/ {{fr?'nuit':'night'}}</span>
@@ -19,6 +24,7 @@
       <button class="w-full py-3 bg-turquoise-600 hover:bg-turquoise-700 text-white rounded-lg font-semibold" type="submit">{{fr?'Demander une réservation':'Request a booking'}}</button>
       <p v-if="error" role="alert" class="text-sm text-red-700">{{error}}</p>
     </form>
+    </template>
     <a v-if="apartment.airbnb_link" :href="apartment.airbnb_link" target="_blank" rel="noopener noreferrer" class="block text-center w-full mt-3 border border-cream-200 text-charcoal-800 py-3 rounded-lg font-medium">{{fr?'Voir sur Airbnb':'Book on Airbnb'}}</a>
     <BookingModal :is-open="showBooking" :preselected-apartment="apartment.id" :apartment-name="title" :initial-checkin="form.checkin" :initial-checkout="form.checkout" :initial-guests="Number(form.guests)" :max-guests="maxGuests" @close="showBooking=false"/>
   </div>
@@ -29,6 +35,15 @@ import {cameroonToday,nextDate,stayPreferences,stayEstimate,validStay} from '~/u
 const props=defineProps({apartment:{type:Object,required:true},title:{type:String,required:true}})
 const {locale}=useI18n(),fr=computed(()=>locale.value==='fr')
 const route=useRoute()
+const {enabled,getClient}=useMarketplaceBooking()
+const mode=useRuntimeConfig().public.bachsMode
+const linkedListing=ref('')
+onMounted(async()=>{
+  if(!enabled||!['sandbox','production'].includes(mode))return
+  const {data}=await getClient().from('marketplace_payment_listings').select('listing_id')
+    .eq('guesthouse_apartment_id',String(props.apartment.id)).eq('gateway','bachs_'+mode).maybeSingle()
+  linkedListing.value=data?.listing_id||''
+})
 const today=cameroonToday()
 const maxGuests=computed(()=>Number(props.apartment.max_guests)>0?Number(props.apartment.max_guests):200)
 const form=reactive(stayPreferences(route.query,maxGuests.value))

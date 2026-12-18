@@ -20,7 +20,7 @@
         <div v-if="access" class="py-6 border-b border-cream-200"><h2 class="font-serif text-2xl font-bold">{{fr?'Accès des invités':'Guest access'}}</h2><p class="mt-4 whitespace-pre-line text-charcoal-700 leading-relaxed">{{access}}</p></div>
         <div class="py-6"><h2 class="font-serif text-2xl font-bold">{{fr?'Localisation':'Location'}}</h2><p class="text-charcoal-600 mt-3">{{apt.location}}</p><NuxtLink :to="'/'+locale+'/contact'" class="inline-block mt-3 text-turquoise-700 text-sm font-semibold">{{fr?'Contacter Zonaville pour les indications':'Contact Zonaville for directions'}}</NuxtLink></div>
       </div>
-      <aside class="lg:sticky lg:top-24 self-start"><GuesthouseBookingCard :apartment="apt" :title="name"/></aside>
+      <aside class="lg:sticky lg:top-24 self-start"><GuesthouseBookingCard :key="apt.id" :apartment="apt" :title="name"/></aside>
     </div>
     <Teleport to="body">
       <div v-if="galleryIndex>=0" class="fixed inset-0 z-[100] bg-black/90 flex items-center justify-center p-4 sm:p-10" role="dialog" aria-modal="true" :aria-label="fr?'Galerie de photos':'Photo gallery'" @click.self="closeGallery" @keydown.esc="closeGallery">

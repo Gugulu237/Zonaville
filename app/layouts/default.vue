@@ -6,10 +6,12 @@
     </main>
     <FooterSection />
     <ConciergeBot />
-    <WhatsAppButton />
+    <WhatsAppButton v-if="!accountPage" />
     <CustomCursor />
   </div>
 </template>
 
 <script setup>
+const route=useRoute()
+const accountPage=computed(()=>/\/marketplace\/account\/?$/.test(route.path))
 </script>

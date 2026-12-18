@@ -23,3 +23,7 @@ Run node --test tests/stay-dates.test.mjs and npm run build.
 
 ## Remaining phases
 Agencies, geographic hierarchy, photo upload and moderation, internal messages, property enquiries and visits, favourites sync, seasonal pricing, availability-based result filtering, calendar visualisation and channel syncing, payments/settlement, verification, SEO city landing pages and bilingual notifications remain.
+
+## Bachs deposit extension
+
+The sections above describe the original booking-only phase. [Bachs deposits](BACHS.md) adds optional host-selected deposits for explicitly enrolled stays, with signed and independently checked payment notifications. The extension is off by default.

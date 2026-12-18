@@ -17,10 +17,10 @@
     </div>
     <div v-else>
       <div class="bg-white border border-cream-200 rounded-xl p-5 flex flex-wrap items-center justify-between gap-3"><span>{{user.email}}</span><button @click="logout" class="text-sm text-turquoise-700">{{fr?'Déconnexion':'Sign out'}}</button></div>
+      <MarketplaceBookingWorkspace :key="'booking-'+user.id" :user-id="user.id" :listings="listings"/>
       <div class="flex items-center justify-between my-6 gap-3"><h2 class="text-2xl font-semibold">{{fr?'Mes annonces':'My listings'}}</h2><NuxtLink :to="'/'+locale+'/marketplace/new'" class="bg-turquoise-600 text-white rounded-lg px-4 py-3 text-sm">{{fr?'Nouvelle annonce':'New listing'}}</NuxtLink></div>
       <p v-if="!listings.length" class="text-charcoal-500">{{fr?'Aucune annonce.':'No listings yet.'}}</p>
       <div v-for="item in listings" :key="item.id" class="bg-white border border-cream-200 rounded-lg p-4 mb-3 flex flex-wrap gap-3 justify-between"><div><p class="font-semibold">{{item.title}}</p><p class="text-sm text-charcoal-500">{{item.city}} · {{statusLabel(item.status)}}</p></div><NuxtLink v-if="realEstate" :to="'/'+locale+'/marketplace/manage/'+item.id" class="text-turquoise-700 text-sm">{{fr?'Gérer':'Manage'}}</NuxtLink><NuxtLink v-else-if="item.status==='published'" :to="'/'+locale+'/marketplace/listing/'+item.id" class="text-turquoise-700 text-sm">{{fr?'Voir':'View'}}</NuxtLink></div>
-      <MarketplaceBookingWorkspace :key="'booking-'+user.id" :user-id="user.id" :listings="listings"/>
       <MarketplaceLeadWorkspace :key="'leads-'+user.id" :user-id="user.id" :listings="listings"/>
       <div v-if="isAdmin" class="mt-8">
         <h2 class="font-semibold text-2xl mb-4">{{fr?'Modération':'Moderation'}}</h2>
@@ -34,6 +34,7 @@
 </template>
 <script setup>
 const {locale}=useI18n()
+const route=useRoute()
 const fr=computed(()=>locale.value==='fr')
 const {enabled,getClient}=useMarketplaceClient()
 const {enabled:realEstate}=useMarketplaceRealEstate()
@@ -64,6 +65,10 @@ async function authenticate(){
     password.value=''
     if(signup.value&&!result.data.session)notice.value=fr.value?'Consultez votre e-mail pour confirmer votre compte.':'Check your email to confirm your account.'
     await load()
+    const {stay,checkin,checkout,guests,unit}=route.query
+    if(user.value && typeof stay==='string' && /^\/(?:en|fr)\/(?:apartments|marketplace\/listing)\/[A-Za-z0-9_-]+$/.test(stay)){
+      await navigateTo({path:stay,query:{checkin,checkout,guests,unit}})
+    }
   }catch{notice.value=fr.value?'Connexion ou inscription impossible. Vérifiez vos informations.':'Unable to sign in or register. Check your details.'}finally{busy.value=false}
 }
 async function logout(){await getClient().auth.signOut();await load()}

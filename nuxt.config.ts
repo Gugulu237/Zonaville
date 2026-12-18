@@ -4,7 +4,13 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     deepseekKey: '',         // overridden by NUXT_DEEPSEEK_KEY
+    bachsApiKey: '',
+    bachsWebhookSecret: '',
+    bachsSiteUrl: '',
+    supabaseSecretKey: '',
     public: {
+      bachsMode: 'off', // off | sandbox | production
+      bachsCardsEnabled: 'false',
       marketplaceRealEstateEnabled: 'false', // enable only on validated staging database
       marketplaceBookingsEnabled: 'false', // staging only, after booking schema and concurrency tests
       marketplaceEnabled: 'false', // enable only on validated staging database

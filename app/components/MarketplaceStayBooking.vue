@@ -20,10 +20,11 @@
         </div>
         <p v-if="quote" class="text-xs text-turquoise-700">{{fr?'Aucun conflit détecté au moment du devis. Les dates ne sont pas bloquées avant confirmation par l’hôte.':'No conflict found at quote time. Dates are not held until the host confirms.'}}</p>
         <p v-else class="text-xs text-charcoal-500">{{fr?'Connectez-vous pour vérifier la disponibilité. Aucun paiement en ligne à cette étape.':'Sign in to check availability. No online payment at this stage.'}}</p>
+        <p v-if="depositEnabled" class="text-xs leading-relaxed text-charcoal-700">{{fr?'L’hôte fixe l’acompte en acceptant votre demande. Vérifiez le montant et payez depuis votre compte.':'The host sets the deposit when accepting your request. Review and pay it from your account.'}}</p>
         <button v-if="!quote" :disabled="busy" type="submit" class="w-full bg-turquoise-600 rounded-lg py-3 px-4 text-white font-semibold disabled:opacity-50">{{busy?(fr?'Vérification…':'Checking…'):(fr?'Vérifier la disponibilité':'Check availability')}}</button>
         <button v-else type="button" :disabled="busy" @click="sendRequest" class="w-full bg-turquoise-600 rounded-lg py-3 px-4 text-white font-semibold disabled:opacity-50">{{fr?'Envoyer la demande':'Send booking request'}}</button>
         <p v-if="notice" role="status" class="text-sm text-charcoal-700">{{notice}}</p>
-        <NuxtLink v-if="needsSignIn" :to="'/'+locale+'/marketplace/account'" class="block text-sm text-turquoise-700 underline">{{fr?'Connexion / inscription':'Sign in / register'}}</NuxtLink>
+        <NuxtLink v-if="needsSignIn" :to="{path:'/'+locale+'/marketplace/account',query:{stay:route.path,...form}}" class="block text-sm text-turquoise-700 underline">{{fr?'Connexion / inscription':'Sign in / register'}}</NuxtLink>
         <NuxtLink v-if="requested" :to="'/'+locale+'/marketplace/account'" class="block text-sm text-turquoise-700 underline">{{fr?'Voir mes réservations':'View my reservations'}}</NuxtLink>
       </form>
     </template>
@@ -35,6 +36,8 @@ import {cameroonToday,nextDate,validStay,stayEstimate,stayPreferences} from '~/u
 const props=defineProps({listingId:{type:String,required:true}})
 const {locale}=useI18n(),fr=computed(()=>locale.value==='fr')
 const route=useRoute(),{enabled,getClient}=useMarketplaceBooking()
+const mode=useRuntimeConfig().public.bachsMode
+const depositEnabled=ref(false)
 const today=cameroonToday(),units=ref([]),loading=ref(enabled),loadError=ref(false),busy=ref(false)
 const form=reactive({unit:'',...stayPreferences(route.query)})
 const unit=computed(()=>units.value.find(u=>u.id===form.unit))
@@ -47,7 +50,11 @@ watch(form,()=>{version++;quote.value=null;notice.value='';needsSignIn.value=fal
 watch(()=>form.checkin,()=>{if(form.checkout&&form.checkout<=form.checkin)form.checkout=''})
 onMounted(async()=>{
  if(!enabled)return
- try{units.value=await $fetch('/api/marketplace/stay-units/'+encodeURIComponent(props.listingId));form.unit=units.value[0]?.id||''}
+ if(['sandbox','production'].includes(mode)){
+   getClient().from('marketplace_payment_listings').select('listing_id').eq('gateway','bachs_'+mode).eq('listing_id',props.listingId).maybeSingle()
+     .then(({data})=>{depositEnabled.value=!!data})
+ }
+ try{units.value=await $fetch('/api/marketplace/stay-units/'+encodeURIComponent(props.listingId));form.unit=units.value.find(u=>u.id===route.query.unit)?.id||units.value[0]?.id||''}
  catch{loadError.value=true}finally{loading.value=false}
 })
 function invalidNotice(){return fr.value?'Vérifiez vos dates et le nombre de voyageurs.':'Check the dates and guest count.'}
